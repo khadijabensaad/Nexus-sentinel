@@ -15,7 +15,7 @@ A defensive security operations platform that turns a small or mid-sized network
 ![Docker](https://img.shields.io/badge/Docker-compose-2496ED?logo=docker&logoColor=white)
 ![Tests](https://img.shields.io/badge/tests-40%20backend%20%C2%B7%2014%20unit%20%C2%B7%205%20e2e-2EA44F)
 
-![NEXUS SENTINEL demo](docs/demo/demo.gif)
+<img src="https://raw.githubusercontent.com/khadijabensaad/Nexus-sentinel/main/docs/demo/demo.gif" alt="NEXUS SENTINEL demo: overview, 3D network map, incidents, AI detection and assistant" width="100%">
 
 [▶ Full-quality demo video (MP4, 85 s)](docs/demo/nexus-sentinel-demo.mp4)
 
