@@ -1,0 +1,92 @@
+@import "@fontsource/sora/300.css";
+@import "@fontsource/sora/400.css";
+@import "@fontsource/sora/500.css";
+@import "@fontsource/sora/600.css";
+@import "@fontsource/jetbrains-mono/400.css";
+@import "@fontsource/jetbrains-mono/500.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Design tokens. Values are "R G B" so Tailwind can apply alpha. */
+:root {
+  --bg: 246 245 252;        /* #F6F5FC */
+  --surface: 255 255 255;   /* #FFFFFF */
+  --raised: 241 239 251;
+  --line: 121 80 232;       /* used at low alpha for fine borders */
+  --ink: 27 26 46;
+  --muted: 104 102 130;
+  --primary: 121 80 232;    /* #7950E8 */
+  --accent: 217 52 181;     /* #D934B5 */
+  --secondary: 37 142 201;  /* #258EC9 */
+  --danger: 214 51 88;
+  --success: 22 150 108;
+  --warning: 196 122 0;
+  --hl: 255 255 255;
+  --shadow: 74 52 150;
+  --grid: 121 80 232;
+  --scene-bg: 246 245 252;
+}
+
+.dark {
+  --bg: 9 10 18;            /* #090A12 */
+  --surface: 21 22 38;      /* #151626 */
+  --raised: 29 30 51;
+  --line: 149 101 255;
+  --ink: 236 235 250;
+  --muted: 146 145 176;
+  --primary: 149 101 255;   /* #9565FF */
+  --accent: 236 66 201;     /* #EC42C9 */
+  --secondary: 55 200 255;  /* #37C8FF */
+  --danger: 255 82 119;     /* #FF5277 */
+  --success: 55 214 160;    /* #37D6A0 */
+  --warning: 255 181 71;
+  --hl: 255 255 255;
+  --shadow: 0 0 0;
+  --grid: 149 101 255;
+  --scene-bg: 9 10 18;
+}
+
+@layer base {
+  html { font-family: Sora, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  body {
+    @apply bg-bg text-ink text-base;
+    background-image:
+      radial-gradient(1200px 600px at 12% -10%, rgb(var(--primary) / 0.10), transparent 60%),
+      radial-gradient(900px 500px at 110% 10%, rgb(var(--accent) / 0.07), transparent 60%);
+    background-attachment: fixed;
+  }
+  * { border-color: rgb(var(--line) / 0.12); }
+  :focus-visible { outline: 2px solid rgb(var(--secondary)); outline-offset: 2px; border-radius: 6px; }
+  select option { background: rgb(var(--surface)); color: rgb(var(--ink)); }
+  .dark { color-scheme: dark; }
+  ::selection { background: rgb(var(--primary) / 0.35); }
+  .theme-transition, .theme-transition * {
+    transition: background-color 260ms ease, border-color 260ms ease, color 200ms ease, fill 200ms ease !important;
+  }
+}
+
+@layer components {
+  .glass {
+    background: rgb(var(--surface) / 0.72);
+    backdrop-filter: blur(18px) saturate(140%);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+    border: 1px solid rgb(var(--line) / 0.14);
+    @apply shadow-glass;
+  }
+  .panel { @apply glass rounded-2xl; }
+  .hairline { border-color: rgb(var(--line) / 0.12); }
+  .data { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 12px; letter-spacing: -0.01em; }
+  .label { @apply text-xs text-muted; }
+  .scroll-thin::-webkit-scrollbar { width: 8px; height: 8px; }
+  .scroll-thin::-webkit-scrollbar-thumb { background: rgb(var(--line) / 0.22); border-radius: 8px; }
+  .scroll-thin::-webkit-scrollbar-track { background: transparent; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+
+.recharts-cartesian-grid line { stroke: rgb(var(--line) / 0.10); }
+.recharts-text { fill: rgb(var(--muted)); font-size: 11px; }

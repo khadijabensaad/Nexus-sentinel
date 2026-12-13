@@ -1,0 +1,9 @@
+# Local threat-intelligence blocklist (one domain or IP per line).
+# Entries here are treated as VERIFIED indicators by the IoC module and the DNS monitor.
+# The domains below are reserved / fictitious examples used by Demo Mode and tests.
+malicious-domain.xyz
+c2-update-service.top
+exfil-cdn.tk
+badactor.example
+203.0.113.66
+198.51.100.23

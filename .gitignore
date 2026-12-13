@@ -1,0 +1,37 @@
+# secrets
+.env
+*.env
+!.env.example
+
+# python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+*.egg-info/
+
+# node
+node_modules/
+frontend/dist/
+
+# runtime data
+backend/*.db
+backend/*.db-*
+backend/reports_out/
+backend/fim_sandbox/
+backend/app/ml/models/*.joblib
+fim_watch/
+*.pcap
+
+# editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# build / tests
+frontend/tsconfig.tsbuildinfo
+frontend/test-results/
+frontend/playwright-report/
+backend/package-lock.json
